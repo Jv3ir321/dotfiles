@@ -1,0 +1,84 @@
+/* Kanagawa Rofi Theme - No yellow background */
+
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+    font: "JetBrainsMono Nerd Font 14";
+}
+
+/***** COLORS *****/
+
+* {
+    bg:        #1f1f28;
+    bg-alt:    #1f1f28;
+    fg:        #dcd7ba;
+    blue:      #7e9cd8;
+    gray:      #727169;
+}
+
+
+/***** WINDOW *****/
+
+window {
+    width: 600;
+    border: 2;
+    border-color: @blue;
+    background-color: @bg;
+    border-radius: 0;
+}
+
+
+/***** INPUT BAR *****/
+
+inputbar {
+    padding: 10;
+    background-color: @bg;
+    text-color: @fg;
+}
+
+entry {
+    background-color: @bg;
+    text-color: @fg;
+}
+
+
+/***** LIST *****/
+
+listview {
+    padding: 6;
+    lines: 10;
+    background-color: @bg;
+}
+
+
+/***** ELEMENT NORMAL *****/
+
+element {
+    padding: 8;
+    background-color: @bg;
+    text-color: @fg;
+}
+
+
+/***** ELEMENT ALTERNATE *****/
+
+element alternate {
+    background-color: @bg;
+    text-color: @fg;
+}
+
+
+/***** ELEMENT SELECTED *****/
+
+element selected {
+    background-color: @blue;
+    text-color: #1f1f28;
+}
+
+
+/***** ICON *****/
+
+element-icon {
+    background-color: transparent;
+}

@@ -1,0 +1,82 @@
+Config {
+
+-- Appearance
+
+font = "JetBrainsMono Nerd Font Mono Bold 10"
+
+, additionalFonts =
+ [ "JetBrainsMono Nerd Font Mono 18" ]
+
+, bgColor = "#1f1f28"
+
+, fgColor = "#dcd7ba"
+
+, position = TopSize C 100 24
+
+, border = BottomB
+
+, borderColor = "#727169"
+
+, borderWidth = 2
+
+
+-- Layout
+
+, sepChar = "%"
+
+, alignSep = "}{"
+
+, template =
+ " %XMonadLog% }{ %network% <fc=#727169>│</fc> %cpu% <fc=#727169>│</fc> %memory% <fc=#727169>│</fc> %date% "
+
+
+-- Commands
+
+, commands =
+
+ [ Run XMonadLog
+
+
+--------------------------------------------------
+-- Network (IP solamente)
+--------------------------------------------------
+
+ , Run Com "bash"
+          [ "-c"
+          , "ip -4 addr show enp2s0 | grep -oP '(?<=inet\\s)\\d+(\\.\\d+){3}' || echo Disconnected"
+          ]
+          "network"
+          10
+
+
+
+--------------------------------------------------
+-- CPU
+--------------------------------------------------
+
+ , Run Cpu
+   [ "-t", "<fc=#7e9cd8>CPU</fc> <fc=#dcd7ba><total>%</fc>" ]
+   10
+
+
+--------------------------------------------------
+-- Memory
+--------------------------------------------------
+
+ , Run Memory
+   [ "-t", "<fc=#957fb8>MEM</fc> <fc=#dcd7ba><usedratio>%</fc>" ]
+   10
+
+
+--------------------------------------------------
+-- Date
+--------------------------------------------------
+
+ , Run Date
+   "<fc=#c0a36e>%a %b %_d %H:%M</fc>"
+   "date"
+   10
+
+ ]
+
+}
